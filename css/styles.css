@@ -33,7 +33,9 @@
   --font:         'Switzer', system-ui, -apple-system, sans-serif;
   --font-display: 'Clash Display', 'Switzer', system-ui, sans-serif;
   --font-serif:   'Sentient', Georgia, serif;
-  --font-mono:    'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  /* Small uppercase labels. Switzer's figures are equal-width, so clocks
+     and counters set in it do not jitter. */
+  --font-label:   'Switzer', system-ui, -apple-system, sans-serif;
 
   /* Fluid scale */
   --t-xs:   clamp(0.68rem, 0.64rem + 0.18vw, 0.76rem);
@@ -149,7 +151,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex;
   align-items: center;
   gap: var(--s-3);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.18em;
@@ -485,7 +488,8 @@ body.menu-open .hamburger span:last-child  { transform: translateY(-3.25px) rota
 .menu-list li:nth-child(6) a { transition-delay: 310ms; }
 .menu-list a::before {
   content: attr(data-menu-num);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   letter-spacing: 0.1em;
   color: var(--accent);
@@ -501,7 +505,8 @@ body.menu-open .hamburger span:last-child  { transform: translateY(-3.25px) rota
 }
 .menu-mail { font-size: var(--t-lg); font-weight: 600; }
 .menu-mail:hover { color: var(--accent); }
-.menu-socials { display: flex; flex-wrap: wrap; gap: var(--s-6); font-family: var(--font-mono); font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; }
+.menu-socials { display: flex; flex-wrap: wrap; gap: var(--s-6); font-family: var(--font-label);
+  font-weight: 500; font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; }
 .menu-socials a:hover { color: var(--accent); }
 
 /* ─────────────────────────────────────────────────────────
@@ -535,15 +540,15 @@ body.ready .hero-canvas { opacity: 1; }
   gap: clamp(28px, 5vh, 60px);
 }
 .hero-top {
-  display: flex; justify-content: space-between; align-items: flex-start;
+  display: flex; justify-content: flex-end; align-items: flex-start;
   gap: var(--s-6);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-2);
 }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: var(--s-3); }
 .hero-coords { text-align: right; line-height: 1.8; }
 @media (max-width: 640px) { .hero-coords { display: none; } }
 
@@ -577,7 +582,8 @@ body.ready .hero-canvas { opacity: 1; }
 
 .hero-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4em; }
 .hero-role-static {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -587,7 +593,8 @@ body.ready .hero-canvas { opacity: 1; }
   position: relative;
   height: 1.5em;
   overflow: hidden;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -604,7 +611,8 @@ body.ready .hero-canvas { opacity: 1; }
 
 .hero-scroll {
   display: inline-flex; align-items: center; gap: var(--s-3);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -707,7 +715,8 @@ body.ready .hero-canvas { opacity: 1; }
 .portrait-cap {
   display: flex; justify-content: space-between; gap: var(--s-4);
   margin-top: var(--s-4);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -749,7 +758,8 @@ body.ready .hero-canvas { opacity: 1; }
 }
 .bento-num sup { font-size: 0.42em; vertical-align: super; color: var(--accent); }
 .bento-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -783,7 +793,8 @@ body.ready .hero-canvas { opacity: 1; }
 .focus-row:hover::before { transform: scaleY(1); transform-origin: top; }
 .focus-row:hover { color: #fff; padding-inline: clamp(12px, 2vw, 28px); }
 .focus-row:hover .focus-num, .focus-row:hover .focus-meta { color: rgba(255,255,255,0.78); }
-.focus-num { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); transition: color var(--dur-med); }
+.focus-num { font-family: var(--font-label);
+  font-weight: 500; font-size: var(--t-xs); color: var(--accent); transition: color var(--dur-med); }
 .focus-title {
   word-spacing: var(--track-display);
   font-family: var(--font-display);
@@ -791,7 +802,8 @@ body.ready .hero-canvas { opacity: 1; }
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.focus-meta { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--text-2); text-align: right; transition: color var(--dur-med); }
+.focus-meta { font-family: var(--font-label);
+  font-weight: 500; font-size: var(--t-xs); color: var(--text-2); text-align: right; transition: color var(--dur-med); }
 @media (max-width: 680px) {
   .focus-row { grid-template-columns: 48px 1fr; }
   .focus-meta { grid-column: 2; text-align: left; }
@@ -820,7 +832,8 @@ body.ready .hero-canvas { opacity: 1; }
 .logo-chip img { width: 22px; height: 22px; object-fit: contain; }
 .logo-chip i {
   font-style: normal;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -843,7 +856,8 @@ body.ready .hero-canvas { opacity: 1; }
 .stack-col li:hover { color: var(--accent); transform: translateX(6px); }
 .stack-cat {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -931,7 +945,8 @@ body.ready .hero-canvas { opacity: 1; }
 .work-card:hover .work-card-media img { transform: scale(1.1); filter: saturate(1); }
 .work-badge {
   position: absolute; left: 12px; top: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -943,7 +958,8 @@ body.ready .hero-canvas { opacity: 1; }
 }
 .work-card-body { display: flex; flex-direction: column; gap: var(--s-3); justify-content: center; }
 .work-card-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   letter-spacing: 0.12em;
   color: var(--card-accent);
@@ -957,7 +973,8 @@ body.ready .hero-canvas { opacity: 1; }
   letter-spacing: -0.012em;
 }
 .work-card-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1033,7 +1050,8 @@ body.ready .hero-canvas { opacity: 1; }
 .plate figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: var(--s-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1066,7 +1084,8 @@ body.ready .hero-canvas { opacity: 1; }
 }
 .tl-item:hover .tl-dot { background: var(--accent); transform: scale(1.5); }
 .tl-year {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -1081,7 +1100,8 @@ body.ready .hero-canvas { opacity: 1; }
   letter-spacing: -0.01em;
   line-height: 1.1;
 }
-.tl-meta { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); margin: var(--s-2) 0 var(--s-3); letter-spacing: 0.08em; }
+.tl-meta { font-family: var(--font-label);
+  font-weight: 500; font-size: var(--t-xs); color: var(--accent); margin: var(--s-2) 0 var(--s-3); letter-spacing: 0.08em; }
 .tl-body p { color: var(--text-2); max-width: 58ch; }
 .tl-line {
   position: absolute;
@@ -1136,7 +1156,8 @@ body.ready .hero-canvas { opacity: 1; }
 .contact-links a { font-size: var(--t-lg); color: var(--text-2); transition: color var(--dur-fast), transform var(--dur-fast); width: fit-content; }
 .contact-links a:hover { color: var(--accent); transform: translateX(5px); }
 .contact-clock {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-2xl);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -1147,7 +1168,8 @@ body.ready .hero-canvas { opacity: 1; }
   justify-content: space-between; align-items: center;
   padding-top: var(--s-6);
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1155,7 +1177,8 @@ body.ready .hero-canvas { opacity: 1; }
 }
 .contact-legal span { color: var(--text-1); }
 .to-top {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1175,7 +1198,8 @@ body.ready .hero-canvas { opacity: 1; }
   padding-inline: var(--container-pad);
   display: flex; flex-wrap: wrap; gap: var(--s-4);
   justify-content: space-between;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
+  font-weight: 500;
   font-size: var(--t-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1191,6 +1215,17 @@ body.ready .hero-canvas { opacity: 1; }
   line-height: 0.95;
 }
 .cs-sub { color: var(--text-2); }
+/* The site no longer loads a monospace, so inline code is marked by
+   colour and a tint rather than by a face that would now be a fallback. */
+code {
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 0.95em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+}
 .cs-reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 .cs-reveal.visible { opacity: 1; transform: none; }
 
