@@ -920,6 +920,44 @@ body.ready .hero-canvas { opacity: 1; }
   .work-card { grid-template-columns: 1fr; width: clamp(260px, 84vw, 420px); }
 }
 
+/* The lead project gets a panel of its own: wider, with the title and the
+   copy given the room that the three-sentence card never allowed. */
+.work-card--lead {
+  width: clamp(300px, 90vw, 1280px);
+  grid-template-columns: 1.3fr 1fr;
+  padding: clamp(18px, 2vw, 32px);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--card-accent) 9%, transparent) 0%, transparent 60%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--card-accent) 26%, var(--border));
+}
+.work-card--lead .work-card-title { font-size: var(--t-4xl); }
+.work-card--lead .work-card-desc  { font-size: var(--t-base); max-width: 54ch; }
+.work-card--lead::after { transform: scaleY(1); width: 4px; }
+@media (max-width: 760px) {
+  .work-card--lead { grid-template-columns: 1fr; width: clamp(260px, 86vw, 440px); }
+  .work-card--lead .work-card-title { font-size: var(--t-3xl); }
+}
+
+.work-facts {
+  display: flex; flex-wrap: wrap;
+  gap: clamp(18px, 2.4vw, 44px);
+  margin-block: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
+.work-facts dt {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 2px;
+}
+.work-facts dd { font-size: var(--t-sm); color: var(--text-1); font-weight: 500; }
+@media (max-height: 740px) { .work-facts { display: none; } }
+
 .work-card-media {
   position: relative;
   border-radius: calc(var(--radius) - 6px);
@@ -1006,6 +1044,51 @@ body.ready .hero-canvas { opacity: 1; }
   -webkit-overflow-scrolling: touch;
 }
 .work.no-pin .work-card { scroll-snap-align: center; flex: none; }
+
+/* ─────────────────────────────────────────────────────────
+   12b. ALSO BUILT — the lighter projects, listed not sold
+   ───────────────────────────────────────────────────────── */
+.also {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(48px, 7vw, 96px) clamp(40px, 5vw, 72px);
+}
+.also-list { list-style: none; margin-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--border); }
+.also-row { border-bottom: 1px solid var(--border); }
+.also-row a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
+  align-items: baseline;
+  gap: var(--s-6);
+  padding-block: clamp(16px, 2vw, 26px);
+  transition: padding-left var(--dur-med) var(--ease-out), color var(--dur-fast);
+}
+.also-row a:hover { padding-left: clamp(8px, 1.2vw, 20px); }
+.also-name {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  word-spacing: var(--track-display);
+}
+.also-row a:hover .also-name { color: var(--accent); }
+.also-meta {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.also-go { color: var(--text-3); transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast); }
+.also-row a:hover .also-go { color: var(--accent); transform: translate(3px, -3px); }
+@media (max-width: 760px) {
+  .also-row a { grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-4); }
+  /* the meta spans a row of its own, so the arrow is placed back beside
+     the name instead of being pushed to a third row */
+  .also-go   { grid-column: 2; grid-row: 1; }
+  .also-meta { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* ─────────────────────────────────────────────────────────
    13. VISUAL — drag strip
