@@ -572,7 +572,30 @@
     const fill = $('#tl-line-fill');
     const section = $('.path');
     if (!fill || !section) return;
+
+    // The rule used to span the whole section, so it ran up beside the
+    // heading and hung below the last entry, joining nothing at either
+    // end. Fit it to the dots instead. offsetTop is used rather than
+    // getBoundingClientRect because the items carry a GSAP transform
+    // before their reveal fires, which would throw the measurement off.
+    const line = $('.tl-line');
+    const layoutTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+    const fitLine = () => {
+      const dots = $$('.tl-dot', section);
+      if (!line || dots.length < 2) return;
+      const host  = line.offsetParent;
+      if (!host) return;
+      const mid   = (d) => layoutTop(d) + d.offsetHeight / 2;
+      const first = mid(dots[0]);
+      line.style.top    = (first - layoutTop(host)) + 'px';
+      line.style.height = (mid(dots[dots.length - 1]) - first) + 'px';
+    };
+    fitLine();
+    addEventListener('resize', fitLine, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLine);
+
     if (!hasST || reduceMotion) { fill.style.height = '100%'; return; }
+    ScrollTrigger.addEventListener('refresh', fitLine);
     gsap.to(fill, {
       height: '100%',
       ease: 'none',

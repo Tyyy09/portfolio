@@ -1196,10 +1196,13 @@ body.ready .hero-canvas { opacity: 1; }
 }
 .tl-meta {  font-weight: 500; font-size: var(--t-xs); color: var(--accent); margin: var(--s-2) 0 var(--s-3); letter-spacing: 0.08em; }
 .tl-body p { color: var(--text-2); max-width: 58ch; }
+/* The rule should join the first dot to the last. top/height are set
+   from the dots themselves in script.js, because the last item's height
+   is not knowable here; these are only the fallback if that never runs. */
 .tl-line {
   position: absolute;
   left: calc(var(--container-pad));
-  top: 0; bottom: 0;
+  top: 0; height: 0;
   width: 1px;
   background: var(--border);
   pointer-events: none;
