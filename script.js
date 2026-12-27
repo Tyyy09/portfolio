@@ -68,20 +68,36 @@
 
   function splitWords(el) {
     if (!el || el.dataset.split === 'done') return [];
-    const words = el.textContent.trim().split(/\s+/);
+
+    // Read the heading one child node at a time, so a word that sits
+    // inside an <em> keeps it. Reading textContent, as this used to,
+    // flattened the markup and dropped the italic.
+    const pieces = [];
+    el.childNodes.forEach((node) => {
+      const tag = node.nodeType === 1 ? node.tagName.toLowerCase() : null;
+      node.textContent.split(/\s+/).filter(Boolean)
+        .forEach((w) => pieces.push({ w, tag }));
+    });
+
     el.textContent = '';
     const out = [];
-    words.forEach((w, i) => {
+    pieces.forEach(({ w, tag }, i) => {
       const mask = document.createElement('span');
       mask.className = 'split-line';
       mask.style.display = 'inline-block';
       mask.style.verticalAlign = 'top';
       const inner = document.createElement('span');
       inner.className = 'split-word';
-      inner.textContent = w;
+      if (tag) {
+        const keep = document.createElement(tag);
+        keep.textContent = w;
+        inner.appendChild(keep);
+      } else {
+        inner.textContent = w;
+      }
       mask.appendChild(inner);
       el.appendChild(mask);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      if (i < pieces.length - 1) el.appendChild(document.createTextNode(' '));
       out.push(inner);
     });
     el.dataset.split = 'done';

@@ -166,6 +166,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
+/* At display size the serif italic wants its own fitting: the 1.05em
+   bump is for body copy, and Clash's tight tracking is wrong for a
+   face that needs air rather than compression. */
+.section-title em, .statement em {
+  font-size: 1em;
+  letter-spacing: -0.002em;
+  font-weight: 400;
+}
+
 .section-sub {
   margin-top: var(--s-6);
   max-width: 54ch;
