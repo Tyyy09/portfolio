@@ -14,10 +14,8 @@
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const hasGSAP      = typeof window.gsap !== 'undefined';
   const hasST        = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
-  const isTouch      = !finePointer;
 
   if (reduceMotion) document.documentElement.classList.add('no-motion');
   if (hasST) gsap.registerPlugin(ScrollTrigger);
@@ -146,75 +144,6 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     CUSTOM CURSOR  (+ magnetic elements)
-     ══════════════════════════════════════════════════════ */
-  function initCursor() {
-    const cursor = $('#cursor');
-    if (!cursor || !finePointer || reduceMotion) return;
-
-    const dot   = $('#cursor-dot');
-    const ring  = $('#cursor-ring');
-    const label = $('#cursor-label');
-    document.body.classList.add('cursor-on');
-
-    let mx = innerWidth / 2, my = innerHeight / 2;
-    let dx = mx, dy = my, rx = mx, ry = my;
-
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-    addEventListener('pointerup',   () => cursor.classList.remove('is-down'));
-    addEventListener('pointerleave', () => cursor.style.opacity = '0');
-    addEventListener('pointerenter', () => cursor.style.opacity = '1');
-
-    const tick = () => {
-      dx = lerp(dx, mx, 0.9);  dy = lerp(dy, my, 0.9);
-      rx = lerp(rx, mx, 0.16); ry = lerp(ry, my, 0.16);
-      if (dot)  dot.style.transform  = `translate3d(${dx}px, ${dy}px, 0)`;
-      if (ring) ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)` +
-        (cursor.classList.contains('is-down') ? ' scale(0.82)' : '');
-      requestAnimationFrame(tick);
-    };
-    tick();
-
-    // Hover states
-    const hoverSel = 'a, button, [data-cursor], .focus-row, .work-card, .plate, .stack-col li';
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target.closest(hoverSel);
-      if (!t) return;
-      cursor.classList.add('is-hover');
-      const text = t.getAttribute('data-cursor');
-      if (text) { label.textContent = text; cursor.classList.add('is-label'); }
-    });
-    document.addEventListener('pointerout', (e) => {
-      if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest(hoverSel))) {
-        cursor.classList.remove('is-hover', 'is-label');
-      }
-    });
-
-    // Magnetic pull
-    $$('[data-magnetic]').forEach((el) => {
-      const strength = parseFloat(el.dataset.magnetic) || 0.35;
-      let raf = null, tx = 0, ty = 0, cx = 0, cy = 0;
-      const loop = () => {
-        cx = lerp(cx, tx, 0.18); cy = lerp(cy, ty, 0.18);
-        el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-        if (Math.abs(cx - tx) > 0.2 || Math.abs(cy - ty) > 0.2) raf = requestAnimationFrame(loop);
-        else { el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`; raf = null; }
-      };
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        tx = (e.clientX - (r.left + r.width / 2)) * strength;
-        ty = (e.clientY - (r.top + r.height / 2)) * strength;
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
-      el.addEventListener('pointerleave', () => {
-        tx = 0; ty = 0;
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
-    });
-  }
-
-  /* ══════════════════════════════════════════════════════
      HERO — kinetic title, canvas field, rotating role
      ══════════════════════════════════════════════════════ */
   let heroChars = [];
@@ -224,42 +153,6 @@
     const title = $('#hero-title');
     if (!title) return;
     heroChars = splitChars(title);
-    if (reduceMotion || !finePointer) return;
-
-    // Each letter lifts, swells and warms as the pointer passes it.
-    // Transform-only, so nothing reflows while the whole word reacts.
-    let px = -9999, py = -9999, raf = null;
-    const state = heroChars.map(() => ({ v: 0, target: 0 }));
-
-    const measure = () => heroChars.map((c) => {
-      const r = c.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    });
-    let centers = measure();
-    addEventListener('resize', () => { centers = measure(); }, { passive: true });
-    if (lenis) lenis.on('scroll', () => { centers = measure(); });
-
-    const loop = () => {
-      if (!heroReady) { raf = requestAnimationFrame(loop); return; }
-      let active = false;
-      heroChars.forEach((c, i) => {
-        const d = Math.hypot(centers[i].x - px, centers[i].y - py);
-        state[i].target = clamp(1 - d / 400, 0, 1);
-        state[i].v = lerp(state[i].v, state[i].target, 0.12);
-        const v = state[i].v;
-        if (Math.abs(v - state[i].target) > 0.004) active = true;
-        c.style.transform = `translate3d(0, ${(-18 * v).toFixed(2)}px, 0) scale(${(1 + 0.08 * v).toFixed(3)})`;
-        c.style.color = v > 0.35
-          ? `color-mix(in srgb, var(--accent) ${Math.round((v - 0.35) * 150)}%, var(--text-1))`
-          : '';
-      });
-      raf = active || px > -9000 ? requestAnimationFrame(loop) : null;
-    };
-
-    addEventListener('pointermove', (e) => {
-      px = e.clientX; py = e.clientY;
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
   }
 
   function startHero() {
@@ -287,13 +180,12 @@
     }, 2400);
   }
 
-  /* Hero canvas: a flowing line field that parts around the cursor */
+  /* Hero canvas: a slow flowing line field, driven by a clock, not the pointer */
   function initHeroCanvas() {
     const cv = $('#hero-canvas');
     if (!cv || reduceMotion) return;
     const ctx = cv.getContext('2d');
     let w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2);
-    let mouse = { x: -9999, y: -9999 };
     let t = 0, running = true;
 
     const resize = () => {
@@ -303,10 +195,6 @@
     };
     resize();
     addEventListener('resize', resize, { passive: true });
-    addEventListener('pointermove', (e) => {
-      const r = cv.getBoundingClientRect();
-      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-    }, { passive: true });
 
     const accentOf = () => getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '255,74,28';
 
@@ -320,31 +208,23 @@
 
       for (let r = 0; r < rows; r++) {
         ctx.beginPath();
-        let influenced = 0;
+        // A slow travelling swell crosses the field so one band at a time
+        // picks up the accent — the motion is on a timer, not the pointer.
+        const crest = (Math.sin(t * 0.22 + r * 0.26) + 1) / 2;
+        const lit = Math.max(0, crest - 0.72) / 0.28;
         for (let c = 0; c <= cols; c++) {
           const x0 = (c / cols) * w;
           const y0 = (r / (rows - 1)) * h;
           const wave = Math.sin(x0 * 0.006 + t * 0.6 + r * 0.32) * 9
-                     + Math.cos(x0 * 0.013 - t * 0.35 + r * 0.14) * 5;
-          // cursor repulsion
-          const dx = x0 - mouse.x, dy = y0 - mouse.y;
-          const d  = Math.hypot(dx, dy);
-          const rad = 230;
-          let ox = 0, oy = 0;
-          if (d < rad) {
-            const f = (1 - d / rad) ** 2 * 58;
-            ox = (dx / (d || 1)) * f;
-            oy = (dy / (d || 1)) * f;
-            influenced = Math.max(influenced, 1 - d / rad);
-          }
-          const x = x0 + ox, y = y0 + wave + oy;
-          c === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                     + Math.cos(x0 * 0.013 - t * 0.35 + r * 0.14) * 5
+                     + Math.sin(x0 * 0.0022 + t * 0.18) * 14 * crest;
+          const y = y0 + wave;
+          c === 0 ? ctx.moveTo(x0, y) : ctx.lineTo(x0, y);
         }
         const base = light ? '10,10,12' : '255,255,255';
-        const alpha = 0.035 + influenced * 0.14;
-        ctx.strokeStyle = influenced > 0.08
-          ? `rgba(${rgb}, ${0.06 + influenced * 0.4})`
-          : `rgba(${base}, ${alpha})`;
+        ctx.strokeStyle = lit > 0
+          ? `rgba(${rgb}, ${(0.06 + lit * 0.34).toFixed(3)})`
+          : `rgba(${base}, ${(0.035 + crest * 0.03).toFixed(3)})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -456,33 +336,8 @@
   }
 
   /* Spotlight that follows the pointer inside cards */
-  function initSpotlight() {
-    $$('[data-spotlight]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        el.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
-    });
-  }
 
   /* Subtle 3D tilt */
-  function initTilt() {
-    if (!finePointer || reduceMotion) return;
-    $$('[data-tilt]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transition = 'transform 700ms cubic-bezier(0.16,1,0.3,1)';
-        el.style.transform = '';
-        setTimeout(() => { el.style.transition = ''; }, 700);
-      });
-    });
-  }
 
   /* Parallax on tagged media */
   function initParallax() {
@@ -839,36 +694,13 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     AMBIENT AURA — follows the pointer page-wide
-     ══════════════════════════════════════════════════════ */
-  function initAura() {
-    const aura = $('.page-aura');
-    if (!aura || reduceMotion) return;
-    let tx = innerWidth / 2, ty = innerHeight * 0.3, cx = tx, cy = ty, raf = null;
-    const loop = () => {
-      cx = lerp(cx, tx, 0.045); cy = lerp(cy, ty, 0.045);
-      aura.style.setProperty('--ax', `${cx}px`);
-      aura.style.setProperty('--ay', `${cy}px`);
-      raf = (Math.abs(cx - tx) > 0.5 || Math.abs(cy - ty) > 0.5) ? requestAnimationFrame(loop) : null;
-    };
-    addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-  }
-
-  /* ══════════════════════════════════════════════════════
      BOOT
      ══════════════════════════════════════════════════════ */
   function boot() {
     initHeroTitle();
-    initCursor();
-    initAura();
     initTheme();
     initNav();
     initReveals();
-    initSpotlight();
-    initTilt();
     initParallax();
     initHeroCanvas();
     initContactCanvas();

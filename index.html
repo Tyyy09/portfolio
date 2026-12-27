@@ -35,14 +35,8 @@
 
 <!-- ── Ambient layers ─────────────────────────────────────── -->
 <div class="grain" aria-hidden="true"></div>
-<div class="page-aura" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-<!-- Custom cursor (desktop, fine pointer only) -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-ring" id="cursor-ring"><span class="cursor-label" id="cursor-label"></span></div>
-</div>
 
 <!-- ── Preloader ──────────────────────────────────────────── -->
 <div id="loader" aria-hidden="true">
@@ -66,7 +60,7 @@
 <!-- ── Header ─────────────────────────────────────────────── -->
 <header class="site-header" id="site-header">
   <nav class="nav-inner" aria-label="Primary">
-    <a class="nav-logo" href="#home" data-cursor="Top">
+    <a class="nav-logo" href="#home">
       <span class="nav-mark" aria-hidden="true"></span>
       <span class="nav-id">ICHTYTE_YYZ</span>
       <span class="nav-time" id="nav-time" aria-label="Local time in Toronto">--:--</span>
@@ -79,7 +73,7 @@
         <li><a href="#work" class="nav-link" data-scramble><span>Work</span></a></li>
         <li><a href="#visual" class="nav-link" data-scramble><span>Visual</span></a></li>
       </ul>
-      <a href="#contact" class="nav-cta" data-magnetic data-cursor="Say hi">
+      <a href="#contact" class="nav-cta">
         <span class="nav-cta-dot" aria-hidden="true"></span>Let's talk
       </a>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme" title="Toggle theme">
@@ -137,7 +131,7 @@
 
       <!-- The H1 is plain text for search engines and screen readers;
            script.js splits it into spans for the kinetic treatment. -->
-      <h1 class="hero-title" id="hero-title" data-kinetic>Ichty Te</h1>
+      <h1 class="hero-title" id="hero-title">Ichty Te</h1>
 
       <div class="hero-bottom">
         <div class="hero-role">
@@ -150,7 +144,7 @@
           I build applications end to end, from the schema underneath
           to the interface on top. <em>Correctness first, then polish.</em>
         </p>
-        <a class="hero-scroll" href="#about" data-cursor="Scroll" aria-label="Scroll to about">
+        <a class="hero-scroll" href="#about" aria-label="Scroll to about">
           <span class="hero-scroll-line" aria-hidden="true"></span>
           <span class="hero-scroll-text">Scroll</span>
         </a>
@@ -186,7 +180,7 @@
 
       <div class="about-grid">
         <div class="about-portrait">
-          <div class="portrait-frame" data-tilt>
+          <div class="portrait-frame">
             <img src="images/profile.jpg" alt="Portrait of Ichty Te" class="portrait-img" data-parallax="0.12" />
             <div class="portrait-scan" aria-hidden="true"></div>
           </div>
@@ -207,19 +201,19 @@
           </p>
 
           <div class="bento">
-            <div class="bento-cell bento-wide reveal-up" data-spotlight>
+            <div class="bento-cell bento-wide reveal-up">
               <span class="bento-num" data-count="6">0</span>
               <span class="bento-label">Projects shipped</span>
             </div>
-            <div class="bento-cell reveal-up" data-spotlight>
+            <div class="bento-cell reveal-up">
               <span class="bento-num" data-count="2" data-suffix="+">0</span>
               <span class="bento-label">Years building</span>
             </div>
-            <div class="bento-cell reveal-up" data-spotlight>
+            <div class="bento-cell reveal-up">
               <span class="bento-num" data-count="7">0</span>
               <span class="bento-label">Languages</span>
             </div>
-            <div class="bento-cell bento-wide bento-accent reveal-up" data-spotlight>
+            <div class="bento-cell bento-wide bento-accent reveal-up">
               <span class="bento-num">2<sup>nd</sup></span>
               <span class="bento-label">AutoHack 2.0 · Honda × Georgian</span>
             </div>
@@ -229,7 +223,7 @@
 
       <!-- Focus rows: expand on hover -->
       <ul class="focus-list" role="list">
-        <li class="focus-row" data-cursor="">
+        <li class="focus-row">
           <span class="focus-num">001</span>
           <span class="focus-title">Software Engineering</span>
           <span class="focus-meta">Full-stack · Java · C# · Web</span>
@@ -345,7 +339,7 @@
             <ul class="tag-list" role="list">
               <li class="tag">C++ / Arduino</li><li class="tag">scikit-learn</li><li class="tag">Llama 3.3</li><li class="tag">PostgreSQL</li>
             </ul>
-            <a class="work-card-link" href="https://demo-hackathon.vercel.app" target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <a class="work-card-link" href="https://demo-hackathon.vercel.app" target="_blank" rel="noopener noreferrer">
               View project <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -368,8 +362,8 @@
               <li class="tag">React 19</li><li class="tag">Firebase</li><li class="tag">Firestore</li><li class="tag">Vite</li>
             </ul>
             <div class="work-card-links">
-              <a class="work-card-link" href="kromtrip.html" data-cursor="Read">Case study <span aria-hidden="true">→</span></a>
-              <a class="work-card-link work-card-link--ghost" href="https://krom-trip.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Open">Live <span aria-hidden="true">↗</span></a>
+              <a class="work-card-link" href="kromtrip.html">Case study <span aria-hidden="true">→</span></a>
+              <a class="work-card-link work-card-link--ghost" href="https://krom-trip.vercel.app/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -389,7 +383,7 @@
             <ul class="tag-list" role="list">
               <li class="tag">JavaScript</li><li class="tag">HTML</li><li class="tag">CSS</li>
             </ul>
-            <a class="work-card-link" href="https://energy-bowl-builder.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <a class="work-card-link" href="https://energy-bowl-builder.vercel.app/" target="_blank" rel="noopener noreferrer">
               View project <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -411,7 +405,7 @@
             <ul class="tag-list" role="list">
               <li class="tag">JavaScript</li><li class="tag">NASA API</li><li class="tag">A11y</li>
             </ul>
-            <a class="work-card-link" href="https://nasa-apod-12re.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <a class="work-card-link" href="https://nasa-apod-12re.vercel.app/" target="_blank" rel="noopener noreferrer">
               View project <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -434,8 +428,8 @@
               <li class="tag">C# / .NET</li><li class="tag">EF Core</li><li class="tag">Identity</li><li class="tag">SQL Server</li>
             </ul>
             <div class="work-card-links">
-              <a class="work-card-link" href="https://retrovideogamestore.onrender.com" target="_blank" rel="noopener noreferrer" data-cursor="Open">Live demo <span aria-hidden="true">↗</span></a>
-              <a class="work-card-link work-card-link--ghost" href="https://github.com/Tyyy09/RetroVideoGameStore" target="_blank" rel="noopener noreferrer" data-cursor="Code">Code <span aria-hidden="true">↗</span></a>
+              <a class="work-card-link" href="https://retrovideogamestore.onrender.com" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="work-card-link work-card-link--ghost" href="https://github.com/Tyyy09/RetroVideoGameStore" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -455,7 +449,7 @@
             <ul class="tag-list" role="list">
               <li class="tag">Python</li><li class="tag">YOLOv8</li><li class="tag">MediaPipe</li><li class="tag">OpenCV</li>
             </ul>
-            <a class="work-card-link" href="https://github.com/Tyyy09/HandTracking" target="_blank" rel="noopener noreferrer" data-cursor="Code">
+            <a class="work-card-link" href="https://github.com/Tyyy09/HandTracking" target="_blank" rel="noopener noreferrer">
               View code <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -480,7 +474,7 @@
       </header>
     </div>
 
-    <div class="drag-strip" id="drag-strip" data-cursor="Drag">
+    <div class="drag-strip" id="drag-strip">
       <div class="drag-track" id="drag-track">
         <figure class="plate"><img src="images/poster/okimochi-poster.jpg" alt="Okimochi poster" loading="lazy"><figcaption>Okimochi · Poster</figcaption></figure>
         <figure class="plate"><img src="images/poster/raym-poster.jpg" alt="Raym poster" loading="lazy"><figcaption>Raym · Poster</figcaption></figure>
@@ -539,7 +533,7 @@
     <div class="container">
       <p class="label"><span class="label-num">06</span> Contact</p>
 
-      <a href="mailto:ichty086@gmail.com" class="contact-cta" data-kinetic-hover data-cursor="Email">
+      <a href="mailto:ichty086@gmail.com" class="contact-cta">
         <span class="contact-cta-line">Let's build</span>
         <span class="contact-cta-line">something<em>.</em></span>
       </a>
@@ -547,15 +541,15 @@
       <div class="contact-grid">
         <div class="contact-block">
           <p class="label">Mail</p>
-          <a class="contact-mail" href="mailto:ichty086@gmail.com" data-magnetic>ichty086@gmail.com</a>
+          <a class="contact-mail" href="mailto:ichty086@gmail.com">ichty086@gmail.com</a>
           <p class="contact-avail">Open to full-time software developer roles and freelance work.</p>
         </div>
         <div class="contact-block">
           <p class="label">Elsewhere</p>
           <nav class="contact-links" aria-label="Social links">
-            <a href="https://github.com/Tyyy09" target="_blank" rel="noopener noreferrer" data-cursor="Open">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://www.linkedin.com/in/ichty-te-14b823261/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="assets/Ichty-Te-Resume.pdf" target="_blank" rel="noopener" download data-cursor="Download">Résumé <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/Tyyy09" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/ichty-te-14b823261/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="assets/Ichty-Te-Resume.pdf" target="_blank" rel="noopener" download>Résumé <span aria-hidden="true">↓</span></a>
           </nav>
         </div>
         <div class="contact-block">
@@ -568,7 +562,7 @@
       <div class="contact-legal">
         <p>&copy; <span id="year"></span> Ichty Te</p>
         <p>Designed &amp; built by <span>Ichty Te</span></p>
-        <button class="to-top" id="to-top" data-magnetic data-cursor="Top">Back to top ↑</button>
+        <button class="to-top" id="to-top">Back to top ↑</button>
       </div>
     </div>
   </footer>
