@@ -88,66 +88,17 @@
     return out;
   }
 
-  /* ══════════════════════════════════════════════════════
-     PRELOADER
-     ══════════════════════════════════════════════════════ */
-  const loader = $('#loader');
-  function runLoader() {
-    document.body.classList.add('is-loading');
-
-    const num     = $('#loader-number');
-    const fill    = $('#loader-bar-fill');
-    const status  = $('#loader-status');
-    const letters = $$('#loader-word span');
-    const panels  = $$('.loader-panel');
-    const stages  = ['Booting', 'Loading assets', 'Compiling type', 'Ready'];
-
-    const finish = () => {
-      document.body.classList.remove('is-loading');
-      document.body.classList.add('loaded');
-      loader && loader.classList.add('done');
-      startHero();
-    };
-
-    if (!loader) { finish(); return; }
-    if (reduceMotion || !hasGSAP) {
-      loader.style.display = 'none';
-      finish();
-      return;
-    }
-
-    gsap.set(letters, { yPercent: 110, opacity: 1 });
-
-    const tl = gsap.timeline({ onComplete: finish });
-    const counter = { v: 0 };
-
-    tl.to(letters, { yPercent: 0, duration: 0.85, stagger: 0.05, ease: 'power3.out' }, 0)
-      .to(counter, {
-        v: 100,
-        duration: 2.1,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          const v = Math.round(counter.v);
-          if (num)  num.textContent = v;
-          if (fill) fill.style.width = v + '%';
-          if (status) status.textContent = stages[Math.min(3, Math.floor(v / 26))];
-        }
-      }, 0)
-      // the word compresses from loose to tight as it loads
-      .fromTo(loader.querySelector('.loader-word'),
-        { letterSpacing: '0.14em' },
-        { letterSpacing: '-0.04em', duration: 2.1, ease: 'power2.inOut' }, 0)
-      .to(letters, { yPercent: -115, duration: 0.6, stagger: 0.035, ease: 'power3.in' }, 2.15)
-      .to('.loader-head, .loader-meta, .loader-bar', { opacity: 0, duration: 0.4 }, 2.2)
-      .to(panels, { yPercent: -101, duration: 0.9, stagger: 0.07, ease: 'expo.inOut' }, 2.35)
-      .set(loader, { display: 'none' });
+  // No preloader: the markup is already there, so show it and play the
+  // hero intro straight away.
+  function revealPage() {
+    document.body.classList.add('ready');
+    startHero();
   }
 
   /* ══════════════════════════════════════════════════════
-     HERO — kinetic title, canvas field, rotating role
+     HERO — intro, canvas field, rotating role
      ══════════════════════════════════════════════════════ */
   let heroChars = [];
-  let heroReady = false;
 
   function initHeroTitle() {
     const title = $('#hero-title');
@@ -156,8 +107,8 @@
   }
 
   function startHero() {
-    if (!hasGSAP || reduceMotion) { heroReady = true; return; }
-    const tl = gsap.timeline({ onComplete: () => { heroReady = true; } });
+    if (!hasGSAP || reduceMotion) return;
+    const tl = gsap.timeline();
     if (heroChars.length) {
       gsap.set(heroChars, { yPercent: 108, opacity: 0 });
       tl.to(heroChars, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.045, ease: 'expo.out' }, 0);
@@ -709,7 +660,7 @@
     initWork();
     initDragStrip();
     initTimeline();
-    runLoader();
+    revealPage();
 
     if (hasST) {
       // Fonts change metrics; recalculate once they land.

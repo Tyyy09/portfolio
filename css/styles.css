@@ -120,7 +120,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background var(--dur-med) ease, color var(--dur-med) ease;
 }
-body.menu-open, body.is-loading { overflow: hidden; }
+body.menu-open { overflow: hidden; }
 
 img, svg, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -274,71 +274,6 @@ main { position: relative; z-index: 1; }
   background: var(--accent);
   box-shadow: 0 0 14px var(--accent-glow);
 }
-
-/* ─────────────────────────────────────────────────────────
-   6. PRELOADER
-   ───────────────────────────────────────────────────────── */
-#loader {
-  position: fixed; inset: 0;
-  z-index: 9800;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  padding: var(--container-pad);
-}
-#loader.done { pointer-events: none; }
-.loader-panels { position: absolute; inset: 0; display: flex; }
-.loader-panel { flex: 1; background: var(--bg); will-change: transform; }
-
-.loader-head {
-  position: absolute;
-  top: var(--container-pad); left: var(--container-pad); right: var(--container-pad);
-  display: flex; justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-.loader-word {
-  position: relative;
-  display: flex;
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 11vw, 9rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.018em;
-  text-transform: uppercase;
-}
-.loader-word span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.5em);
-}
-.loader-word .sp { width: 0.3em; }
-.loader-meta {
-  position: absolute;
-  bottom: calc(var(--container-pad) + 26px);
-  left: var(--container-pad);
-}
-.loader-count {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 4.2rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.014em;
-  display: inline-flex;
-  align-items: flex-start;
-}
-.loader-pct { font-size: 0.34em; color: var(--accent); margin-top: 0.25em; }
-.loader-bar {
-  position: absolute;
-  left: var(--container-pad); right: var(--container-pad);
-  bottom: var(--container-pad);
-  height: 1px;
-  background: var(--border);
-}
-.loader-bar-fill { display: block; height: 100%; width: 0%; background: var(--accent); }
 
 /* ─────────────────────────────────────────────────────────
    7. HEADER + MENU
@@ -525,9 +460,9 @@ body.menu-open .hamburger span:last-child  { transform: translateY(-3.25px) rota
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   opacity: 0;
-  transition: opacity 1.6s ease;
+  transition: opacity 1.2s ease;
 }
-body.loaded .hero-canvas { opacity: 1; }
+body.ready .hero-canvas { opacity: 1; }
 
 .hero-inner {
   position: relative;
