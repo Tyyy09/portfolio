@@ -168,8 +168,9 @@
       gsap.set(heroChars, { yPercent: 108, opacity: 0 });
       tl.to(heroChars, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.045, ease: 'expo.out' }, 0);
     }
-    tl.from('.hero-top > *', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.25)
-      .from('.hero-bottom > *', { y: 26, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' }, 0.45);
+    // .hero-top went with the coordinates; the bottom row is the only
+    // thing left to bring in after the title.
+    tl.from('.hero-bottom > *', { y: 26, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out' }, 0.35);
   }
 
   /* Rotating role words */
@@ -659,20 +660,6 @@
       });
       parent.addEventListener('pointerleave', () => { cancelAnimationFrame(id); el.textContent = final; });
     });
-
-    // Clocks
-    const navTime = $('#nav-time');
-    const clock   = $('#contact-clock');
-    const tick = () => {
-      const now = new Date();
-      const opts = { timeZone: 'America/Toronto', hour12: false };
-      try {
-        if (navTime) navTime.textContent = now.toLocaleTimeString('en-CA', { ...opts, hour: '2-digit', minute: '2-digit' });
-        if (clock)   clock.textContent   = now.toLocaleTimeString('en-CA', { ...opts, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      } catch { /* locale/timezone unsupported */ }
-    };
-    tick();
-    setInterval(tick, 1000);
 
     // Back to top
     const top = $('#to-top');

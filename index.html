@@ -52,8 +52,7 @@
   <nav class="nav-inner" aria-label="Primary">
     <a class="nav-logo" href="#home">
       <span class="nav-mark" aria-hidden="true"></span>
-      <span class="nav-id">ICHTYTE_YYZ</span>
-      <span class="nav-time" id="nav-time" aria-label="Local time in Toronto">--:--</span>
+      <span class="nav-id">Ichty Te</span>
     </a>
 
     <div class="nav-right">
@@ -85,17 +84,17 @@
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu-bg" aria-hidden="true"></div>
   <nav class="menu-inner" aria-label="Menu">
-    <ol class="menu-list" role="list">
-      <li><a href="#home"    data-menu-num="01"><span>Index</span></a></li>
-      <li><a href="#about"   data-menu-num="02"><span>About</span></a></li>
-      <li><a href="#stack"   data-menu-num="03"><span>Stack</span></a></li>
-      <li><a href="#work"    data-menu-num="04"><span>Work</span></a></li>
-      <li><a href="#visual"  data-menu-num="05"><span>Visual</span></a></li>
-      <li><a href="#contact" data-menu-num="06"><span>Contact</span></a></li>
-    </ol>
+    <ul class="menu-list" role="list">
+      <li><a href="#home"><span>Index</span></a></li>
+      <li><a href="#about"><span>About</span></a></li>
+      <li><a href="#stack"><span>Stack</span></a></li>
+      <li><a href="#work"><span>Work</span></a></li>
+      <li><a href="#visual"><span>Visual</span></a></li>
+      <li><a href="#contact"><span>Contact</span></a></li>
+    </ul>
     <div class="menu-foot">
       <div>
-        <p class="label">Get in touch</p>
+        <p class="col-head">Get in touch</p>
         <a class="menu-mail" href="mailto:ichty086@gmail.com">ichty086@gmail.com</a>
       </div>
       <div class="menu-socials">
@@ -114,10 +113,6 @@
     <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
 
     <div class="hero-inner">
-      <div class="hero-top">
-        <p class="hero-coords">43.6532&deg; N / 79.3832&deg; W<br>Toronto, Canada</p>
-      </div>
-
       <!-- The H1 is plain text for search engines and screen readers;
            script.js splits it into spans only to stagger the intro. -->
       <h1 class="hero-title" id="hero-title">Ichty Te</h1>
@@ -160,7 +155,6 @@
   <section id="about" class="about section">
     <div class="container">
       <header class="section-head">
-        <p class="label"><span class="label-num">01</span> About</p>
       </header>
 
       <h2 class="statement" data-split-words>
@@ -209,22 +203,18 @@
       <!-- Focus rows: expand on hover -->
       <ul class="focus-list" role="list">
         <li class="focus-row">
-          <span class="focus-num">001</span>
           <span class="focus-title">Software Engineering</span>
           <span class="focus-meta">Full-stack · Java · C# · Web</span>
         </li>
         <li class="focus-row">
-          <span class="focus-num">002</span>
           <span class="focus-title">Data &amp; Databases</span>
           <span class="focus-meta">SQL · Modelling · Validation</span>
         </li>
         <li class="focus-row">
-          <span class="focus-num">003</span>
           <span class="focus-title">Interface Development</span>
           <span class="focus-meta">React · Performance · Accessibility</span>
         </li>
         <li class="focus-row">
-          <span class="focus-num">004</span>
           <span class="focus-title">Machine Learning &amp; CV</span>
           <span class="focus-meta">scikit-learn · YOLOv8 · MediaPipe</span>
         </li>
@@ -236,7 +226,6 @@
   <section id="stack" class="stack section">
     <div class="container">
       <header class="section-head">
-        <p class="label"><span class="label-num">02</span> Stack</p>
         <h2 class="section-title" data-split-words>What I work with.</h2>
       </header>
     </div>
@@ -279,7 +268,7 @@
   <section id="work" class="work">
     <div class="work-pin" id="work-pin">
       <div class="work-head container">
-        <p class="label"><span class="label-num">03</span> Selected work</p>
+        <h2 class="work-head-title">Selected work</h2>
         <p class="work-counter"><span id="work-index">01</span><span class="work-counter-sep">/</span><span>03</span></p>
       </div>
 
@@ -367,7 +356,7 @@
   <!-- ══ ALSO BUILT — the lighter projects, as a plain index ══ -->
   <section class="also" aria-label="Other projects">
     <div class="container">
-      <p class="label"><span class="label-num">&mdash;</span> Also built</p>
+      <h2 class="also-head">Also built</h2>
       <ul class="also-list" role="list">
         <li class="also-row reveal-up">
           <a href="https://retrovideogamestore.onrender.com" target="_blank" rel="noopener noreferrer">
@@ -398,7 +387,6 @@
   <section id="visual" class="visual section">
     <div class="container">
       <header class="section-head">
-        <p class="label"><span class="label-num">04</span> Visual</p>
         <h2 class="section-title" data-split-words>Before code, I drew things.</h2>
         <p class="section-sub reveal-up">
           Four years of architectural design left a habit: every build starts on paper.
@@ -424,7 +412,6 @@
   <section id="path" class="path section">
     <div class="container">
       <header class="section-head">
-        <p class="label"><span class="label-num">05</span> Path</p>
         <h2 class="section-title" data-split-words>How I got here.</h2>
       </header>
 
@@ -465,7 +452,6 @@
   <footer id="contact" class="contact">
     <canvas class="contact-canvas" id="contact-canvas" aria-hidden="true"></canvas>
     <div class="container">
-      <p class="label"><span class="label-num">06</span> Contact</p>
 
       <a href="mailto:ichty086@gmail.com" class="contact-cta">
         <span class="contact-cta-line">Let's build</span>
@@ -474,12 +460,12 @@
 
       <div class="contact-grid">
         <div class="contact-block">
-          <p class="label">Mail</p>
+          <p class="col-head">Mail</p>
           <a class="contact-mail" href="mailto:ichty086@gmail.com">ichty086@gmail.com</a>
           <p class="contact-avail">Open to full-time software developer roles and freelance work.</p>
         </div>
         <div class="contact-block">
-          <p class="label">Elsewhere</p>
+          <p class="col-head">Elsewhere</p>
           <nav class="contact-links" aria-label="Social links">
             <a href="https://github.com/Tyyy09" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://www.linkedin.com/in/ichty-te-14b823261/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -487,9 +473,9 @@
           </nav>
         </div>
         <div class="contact-block">
-          <p class="label">Local time</p>
-          <p class="contact-clock" id="contact-clock">--:--:--</p>
-          <p class="contact-avail">Toronto, Canada · EST</p>
+          <p class="col-head">Location</p>
+          <p class="contact-place">Toronto, Canada</p>
+          <p class="contact-avail">Open to hybrid and remote.</p>
         </div>
       </div>
 
