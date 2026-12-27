@@ -185,7 +185,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-wrap: balance;
 }
 
-em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+/* The serif italic marks a change of voice — a remark, a conviction —
+   inside otherwise even prose. Five places on the page; much more than
+   that and it stops being a change of voice and becomes a rule.
+   The optical bump is because Sentient's x-height sits below
+   Switzer's, so matched point sizes do not look matched. */
+em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05em;
+  letter-spacing: 0.002em;
+  color: var(--text-1);
+}
 
 /* Word / char split primitives (filled in by script.js) */
 .split-line { display: block; overflow: hidden; }
