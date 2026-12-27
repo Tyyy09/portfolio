@@ -769,7 +769,14 @@
     });
 
     // Scramble on hover
-    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@/\\';
+    // Case-matched pools: nav labels are sentence case now, so scrambling
+    // with an all-caps pool would read as noise rather than as the word.
+    const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@';
+    const LOWER = 'abcdefghijklmnopqrstuvwxyz/\\~';
+    const glyphFor = (ch) => {
+      const pool = ch === ch.toUpperCase() ? UPPER : LOWER;
+      return pool[(Math.random() * pool.length) | 0];
+    };
     $$('[data-scramble] span').forEach((el) => {
       const final = el.textContent;
       let frame = 0, id = null;
@@ -781,7 +788,7 @@
         const run = () => {
           el.textContent = final
             .split('')
-            .map((c, i) => (i < frame / 2.4 ? final[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+            .map((c, i) => (i < frame / 2.4 ? final[i] : glyphFor(c)))
             .join('');
           frame++;
           if (frame / 2.4 < final.length + 1) id = requestAnimationFrame(run);
