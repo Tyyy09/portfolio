@@ -1275,49 +1275,7 @@ body.ready .hero-canvas { opacity: 1; }
 .to-top:hover { color: var(--accent); }
 
 /* ─────────────────────────────────────────────────────────
-   16. CASE-STUDY PAGE COMPAT (kromtrip.html)
-   Keeps the older page working against the new tokens.
-   ───────────────────────────────────────────────────────── */
-.site-footer { border-top: 1px solid var(--border); padding: var(--s-12) 0; }
-.site-footer .footer-inner {
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--container-pad);
-  display: flex; flex-wrap: wrap; gap: var(--s-4);
-  justify-content: space-between;
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
-}
-.site-footer .name { color: var(--accent); }
-/* Case-study headings pick up the new display face */
-.cs-title {
-  word-spacing: var(--track-display);
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.014em;
-  line-height: 0.95;
-}
-.cs-sub { color: var(--text-2); }
-/* The site no longer loads a monospace, so inline code is marked by
-   colour and a tint rather than by a face that would now be a fallback. */
-code {
-  font-family: var(--font);
-  font-weight: 500;
-  font-size: 0.95em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 0.08em 0.36em;
-  border-radius: 4px;
-}
-.cs-reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
-.cs-reveal.visible { opacity: 1; transform: none; }
-
-/* ─────────────────────────────────────────────────────────
-   17. MOTION PREFERENCES
+   16. MOTION PREFERENCES
    ───────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
