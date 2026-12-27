@@ -212,6 +212,8 @@ em {
 .split-line { display: block; overflow: hidden; }
 .split-word { display: inline-block; will-change: transform; }
 .split-char { display: inline-block; will-change: transform; }
+/* Holds one word's chars together so a line can only break at a space. */
+.split-cw { display: inline-block; white-space: nowrap; }
 
 /* Reveal-on-scroll default state */
 .reveal-up {
@@ -590,17 +592,19 @@ body.ready .hero-canvas { opacity: 1; }
   gap: clamp(28px, 5vh, 60px);
 }
 
+/* Two lines of a sentence, not two words of a name: nowrap and the
+   full hero size were fitted to "ICHTY TE" and do not survive a claim.
+   Sentence case, because an italic serif cannot speak in all caps. */
 .hero-title {
   word-spacing: var(--track-display);
   font-family: var(--font-display);
-  font-size: var(--t-hero);
+  font-size: clamp(2.60rem, 0.70rem + 8.0vw, 8.60rem);
   font-weight: 700;
-  line-height: 0.82;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  line-height: 0.92;
+  letter-spacing: -0.018em;
   margin-left: -0.012em;
 }
+.hero-title em { font-size: 1em; letter-spacing: -0.004em; font-weight: 400; }
 /* Chars are wrapped by script.js; each reacts to pointer proximity */
 .hero-title .split-char {
   transition: color 420ms var(--ease-out);

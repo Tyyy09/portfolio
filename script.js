@@ -51,17 +51,45 @@
   /* ── Text splitting (own implementation, no plugin) ───── */
   function splitChars(el) {
     if (!el || el.dataset.split === 'done') return [];
-    const text = el.textContent;
+
+    // Walks child nodes rather than reading textContent, so a <br> stays a
+    // line break and an <em> keeps its face. Characters are grouped into
+    // per-word wrappers: each .split-char is an inline-block, which lets
+    // the browser break between any two of them, and a hero that wraps
+    // will otherwise tear a word in half.
+    const parts = [];
+    el.childNodes.forEach((node) => {
+      if (node.nodeType === 1 && node.tagName === 'BR') { parts.push({ br: true }); return; }
+      const tag = node.nodeType === 1 ? node.tagName.toLowerCase() : null;
+      for (const ch of node.textContent) parts.push({ ch, tag });
+    });
+
     el.textContent = '';
     const chars = [];
-    for (const ch of text) {
+    let word = null;
+    const closeWord = () => { word = null; };
+    parts.forEach((p) => {
+      if (p.br) { closeWord(); el.appendChild(document.createElement('br')); return; }
       const s = document.createElement('span');
       s.className = 'split-char';
-      s.textContent = ch === ' ' ? '\u00A0' : ch;
-      if (ch === ' ') s.style.width = '0.28em';
-      el.appendChild(s);
+      const text = p.ch === ' ' ? '\u00A0' : p.ch;
+      if (p.tag) {
+        const keep = document.createElement(p.tag);
+        keep.textContent = text;
+        s.appendChild(keep);
+      } else {
+        s.textContent = text;
+      }
+      if (p.ch === ' ') {
+        s.style.width = '0.28em';
+        closeWord();
+        el.appendChild(s);
+      } else {
+        if (!word) { word = document.createElement('span'); word.className = 'split-cw'; el.appendChild(word); }
+        word.appendChild(s);
+      }
       chars.push(s);
-    }
+    });
     el.dataset.split = 'done';
     return chars;
   }
