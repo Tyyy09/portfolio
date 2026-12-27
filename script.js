@@ -88,11 +88,66 @@
     return out;
   }
 
-  // No preloader: the markup is already there, so show it and play the
-  // hero intro straight away.
-  function revealPage() {
-    document.body.classList.add('ready');
-    startHero();
+  /* ══════════════════════════════════════════════════════
+     INTRO
+     Covers the page while fonts and first paint settle. The bar
+     reports real signals — no invented percentage, no fake stages —
+     and a failsafe always takes it away.
+     ══════════════════════════════════════════════════════ */
+  function runIntro() {
+    const intro = $('#intro');
+    const fill  = $('#intro-bar-fill');
+    const MIN_VISIBLE = 420;   // long enough to read, short enough not to annoy
+    const FAILSAFE    = 2500;  // never hold the page longer than this
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      document.body.classList.add('ready');
+      if (lenis) lenis.start();
+      if (intro) {
+        intro.classList.add('is-out');
+        setTimeout(() => intro.classList.add('is-gone'), 820);
+      }
+      startHero();
+    };
+
+    if (!intro || reduceMotion) { finish(); return; }
+
+    if (lenis) lenis.stop();
+    const t0 = performance.now();
+
+    // Each entry is a real thing being waited on.
+    const signals = [];
+    const watch = (promise) => {
+      const slot = { done: false };
+      signals.push(slot);
+      Promise.resolve(promise)
+        .catch(() => {})              // a signal that fails still counts as settled
+        .then(() => { slot.done = true; render(); });
+    };
+
+    const render = () => {
+      const settled = signals.filter((s) => s.done).length;
+      const pct = signals.length ? (settled / signals.length) * 100 : 100;
+      if (fill) fill.style.width = pct.toFixed(0) + '%';
+      if (settled === signals.length) {
+        intro.classList.add('is-ready');
+        setTimeout(finish, Math.max(0, MIN_VISIBLE - (performance.now() - t0)));
+      }
+    };
+
+    // 1. Webfonts — the one thing that genuinely reflows the page late.
+    watch(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
+
+    // 2. Everything the document pulls in for first paint.
+    watch(document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((res) => addEventListener('load', res, { once: true })));
+
+    render();
+    setTimeout(finish, FAILSAFE);
   }
 
   /* ══════════════════════════════════════════════════════
@@ -660,7 +715,7 @@
     initWork();
     initDragStrip();
     initTimeline();
-    revealPage();
+    runIntro();
 
     if (hasST) {
       // Fonts change metrics; recalculate once they land.

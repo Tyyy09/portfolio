@@ -37,7 +37,15 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-
+<!-- ── Intro ──────────────────────────────────────────────────
+     Covers the page only while fonts and first paint settle. The bar
+     tracks real load progress, and a failsafe dismisses it regardless. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <p class="intro-mark" id="intro-mark">Ichty Te</p>
+    <span class="intro-bar"><i id="intro-bar-fill"></i></span>
+  </div>
+</div>
 
 <!-- ── Header ─────────────────────────────────────────────── -->
 <header class="site-header" id="site-header">

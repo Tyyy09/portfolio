@@ -276,6 +276,65 @@ main { position: relative; z-index: 1; }
 }
 
 /* ─────────────────────────────────────────────────────────
+   6. INTRO
+   A short cover while fonts settle. Real progress, no theatre.
+   ───────────────────────────────────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 760ms var(--ease-out);
+}
+.intro.is-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.intro.is-gone { display: none; }
+
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  transition: opacity 420ms var(--ease-out), transform 620ms var(--ease-out);
+}
+.intro.is-out .intro-inner { opacity: 0; transform: translateY(-10px); }
+
+.intro-mark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  word-spacing: var(--track-display);
+  color: var(--text-1);
+  padding-left: 0.24em; /* balance the trailing letter-space */
+  transition: letter-spacing 900ms var(--ease-out);
+}
+.intro.is-ready .intro-mark { letter-spacing: 0.04em; }
+
+.intro-bar {
+  display: block;
+  width: clamp(120px, 18vw, 200px);
+  height: 1px;
+  background: var(--border-strong);
+  overflow: hidden;
+}
+.intro-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 260ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+
+/* ─────────────────────────────────────────────────────────
    7. HEADER + MENU
    ───────────────────────────────────────────────────────── */
 .site-header {
