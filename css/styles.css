@@ -1090,6 +1090,18 @@ body.ready .hero-canvas { opacity: 1; }
   .also-meta { grid-column: 1 / -1; grid-row: 2; }
 }
 
+/* The design and modelling tools sit with the work they serve, rather
+   than padding out a list of what the code is written in. */
+.visual-tools {
+  margin-top: var(--s-5);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
 /* ─────────────────────────────────────────────────────────
    13. VISUAL — drag strip
    ───────────────────────────────────────────────────────── */
