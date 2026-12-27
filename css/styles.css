@@ -714,16 +714,6 @@ body.ready .hero-canvas { opacity: 1; }
   0% { transform: translateY(-120%); }
   70%, 100% { transform: translateY(320%); }
 }
-.portrait-cap {
-  display: flex; justify-content: space-between; gap: var(--s-4);
-  margin-top: var(--s-4);
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-2);
-}
 
 .about-copy { display: flex; flex-direction: column; gap: var(--s-6); }
 .about-lead { font-size: var(--t-xl); line-height: 1.45; color: var(--text-1); }
