@@ -30,10 +30,10 @@
   --accent-text:   #ffffff;
 
   /* Type */
-  --font:         'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
-  --font-serif:   'Instrument Serif', Georgia, serif;
-  --font-mono:    'Space Mono', ui-monospace, monospace;
+  --font:         'Switzer', system-ui, -apple-system, sans-serif;
+  --font-display: 'Clash Display', 'Switzer', system-ui, sans-serif;
+  --font-serif:   'Sentient', Georgia, serif;
+  --font-mono:    'Geist Mono', ui-monospace, 'SF Mono', monospace;
 
   /* Fluid scale */
   --t-xs:   clamp(0.68rem, 0.64rem + 0.18vw, 0.76rem);
@@ -57,6 +57,9 @@
   --pgrid:         clamp(20px, 4.2vw, 80px);
   --section-gap:   clamp(90px, 13vw, 190px);
   --radius:        clamp(12px, 1.4vw, 22px);
+
+  /* Display face is tightly drawn: a little word-spacing keeps headlines legible */
+  --track-display: 0.04em;
 
   --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
@@ -164,11 +167,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .section-head .label { margin-bottom: var(--s-6); }
 
 .section-title {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-4xl);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 .section-sub {
@@ -179,11 +183,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .statement {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-4xl);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
   max-width: 22ch;
   margin-bottom: clamp(48px, 7vw, 110px);
   text-wrap: balance;
@@ -386,11 +391,10 @@ main { position: relative; z-index: 1; }
   display: flex;
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 11vw, 9rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.018em;
   text-transform: uppercase;
-  font-variation-settings: 'wdth' 118;
 }
 .loader-word span {
   display: inline-block;
@@ -406,9 +410,9 @@ main { position: relative; z-index: 1; }
 .loader-count {
   font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 4.2rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.014em;
   display: inline-flex;
   align-items: flex-start;
 }
@@ -549,13 +553,14 @@ body.menu-open .hamburger span:last-child  { transform: translateY(-3.25px) rota
 .menu-list { list-style: none; }
 .menu-list li { overflow: hidden; }
 .menu-list a {
+  word-spacing: var(--track-display);
   display: block;
   position: relative;
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 9vw, 7rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.014em;
   text-transform: uppercase;
   transform: translateY(110%);
   transition: transform 640ms var(--ease-out), color var(--dur-fast);
@@ -633,19 +638,19 @@ body.loaded .hero-canvas { opacity: 1; }
 @media (max-width: 640px) { .hero-coords { display: none; } }
 
 .hero-title {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-hero);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.82;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  font-variation-settings: 'wdth' 100;
   white-space: nowrap;
   margin-left: -0.012em;
 }
 /* Chars are wrapped by script.js; each reacts to pointer proximity */
 .hero-title .split-char {
-  transition: font-variation-settings 420ms var(--ease-out), color 420ms var(--ease-out);
+  transition: color 420ms var(--ease-out);
 }
 
 .hero-bottom {
@@ -732,14 +737,14 @@ body.loaded .hero-canvas { opacity: 1; }
   will-change: transform;
 }
 .ticker-item {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 5.2vw, 4.4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
   text-transform: uppercase;
   white-space: nowrap;
-  font-variation-settings: 'wdth' 95;
 }
 .ticker-item em { color: var(--accent); }
 .ticker-sep { color: var(--accent); font-size: clamp(1rem, 2.4vw, 1.8rem); }
@@ -838,9 +843,9 @@ body.loaded .hero-canvas { opacity: 1; }
 .bento-num {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.014em;
 }
 .bento-num sup { font-size: 0.42em; vertical-align: super; color: var(--accent); }
 .bento-label {
@@ -880,10 +885,11 @@ body.loaded .hero-canvas { opacity: 1; }
 .focus-row:hover .focus-num, .focus-row:hover .focus-meta { color: rgba(255,255,255,0.78); }
 .focus-num { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); transition: color var(--dur-med); }
 .focus-title {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-2xl);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 .focus-meta { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--text-2); text-align: right; transition: color var(--dur-med); }
 @media (max-width: 680px) {
@@ -966,8 +972,8 @@ body.loaded .hero-canvas { opacity: 1; }
 .work-counter {
   font-family: var(--font-display);
   font-size: var(--t-xl);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.008em;
 }
 .work-counter-sep { color: var(--text-3); margin-inline: 0.25em; }
 #work-index { color: var(--accent); }
@@ -1043,11 +1049,12 @@ body.loaded .hero-canvas { opacity: 1; }
   color: var(--card-accent);
 }
 .work-card-title {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-3xl);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
 }
 .work-card-meta {
   font-family: var(--font-mono);
@@ -1167,10 +1174,11 @@ body.loaded .hero-canvas { opacity: 1; }
   padding-top: 0.35em;
 }
 .tl-body h3 {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
   font-size: var(--t-2xl);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 .tl-meta { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--accent); margin: var(--s-2) 0 var(--s-3); letter-spacing: 0.08em; }
@@ -1198,15 +1206,15 @@ body.loaded .hero-canvas { opacity: 1; }
 .contact .container { position: relative; z-index: 1; }
 
 .contact-cta {
+  word-spacing: var(--track-display);
   display: block;
   margin: clamp(26px, 4vw, 54px) 0 clamp(54px, 8vw, 110px);
   font-family: var(--font-display);
   font-size: var(--t-5xl);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.86;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  font-variation-settings: 'wdth' 100;
   transition: color var(--dur-med);
 }
 .contact-cta-line { display: block; }
@@ -1221,7 +1229,7 @@ body.loaded .hero-canvas { opacity: 1; }
   border-top: 1px solid var(--border);
 }
 .contact-block { display: flex; flex-direction: column; gap: var(--s-3); align-items: flex-start; }
-.contact-mail { font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.02em; }
+.contact-mail { font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.008em; }
 .contact-mail:hover { color: var(--accent); }
 .contact-avail { display: flex; align-items: center; gap: var(--s-2); color: var(--text-2); font-size: var(--t-sm); max-width: 34ch; }
 .contact-links { display: flex; flex-direction: column; gap: var(--s-2); }
@@ -1276,9 +1284,10 @@ body.loaded .hero-canvas { opacity: 1; }
 .site-footer .name { color: var(--accent); }
 /* Case-study headings pick up the new display face */
 .cs-title {
+  word-spacing: var(--track-display);
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.014em;
   line-height: 0.95;
 }
 .cs-sub { color: var(--text-2); }

@@ -135,10 +135,10 @@
           if (status) status.textContent = stages[Math.min(3, Math.floor(v / 26))];
         }
       }, 0)
-      // the word stretches wide as it loads, then settles
+      // the word compresses from loose to tight as it loads
       .fromTo(loader.querySelector('.loader-word'),
-        { fontVariationSettings: "'wdth' 62" },
-        { fontVariationSettings: "'wdth' 118", duration: 2.1, ease: 'power2.inOut' }, 0)
+        { letterSpacing: '0.14em' },
+        { letterSpacing: '-0.04em', duration: 2.1, ease: 'power2.inOut' }, 0)
       .to(letters, { yPercent: -115, duration: 0.6, stagger: 0.035, ease: 'power3.in' }, 2.15)
       .to('.loader-head, .loader-meta, .loader-bar', { opacity: 0, duration: 0.4 }, 2.2)
       .to(panels, { yPercent: -101, duration: 0.9, stagger: 0.07, ease: 'expo.inOut' }, 2.35)
@@ -218,6 +218,7 @@
      HERO — kinetic title, canvas field, rotating role
      ══════════════════════════════════════════════════════ */
   let heroChars = [];
+  let heroReady = false;
 
   function initHeroTitle() {
     const title = $('#hero-title');
@@ -225,9 +226,10 @@
     heroChars = splitChars(title);
     if (reduceMotion || !finePointer) return;
 
-    // Each letter's width axis responds to pointer proximity.
+    // Each letter lifts, swells and warms as the pointer passes it.
+    // Transform-only, so nothing reflows while the whole word reacts.
     let px = -9999, py = -9999, raf = null;
-    const state = heroChars.map(() => ({ w: 100, target: 100 }));
+    const state = heroChars.map(() => ({ v: 0, target: 0 }));
 
     const measure = () => heroChars.map((c) => {
       const r = c.getBoundingClientRect();
@@ -238,16 +240,17 @@
     if (lenis) lenis.on('scroll', () => { centers = measure(); });
 
     const loop = () => {
+      if (!heroReady) { raf = requestAnimationFrame(loop); return; }
       let active = false;
       heroChars.forEach((c, i) => {
         const d = Math.hypot(centers[i].x - px, centers[i].y - py);
-        const influence = clamp(1 - d / 420, 0, 1);
-        state[i].target = 62 + influence * 63;          // wdth 62 → 125
-        state[i].w = lerp(state[i].w, state[i].target, 0.12);
-        if (Math.abs(state[i].w - state[i].target) > 0.3) active = true;
-        c.style.fontVariationSettings = `'wdth' ${state[i].w.toFixed(1)}`;
-        c.style.color = influence > 0.55
-          ? `color-mix(in srgb, var(--accent) ${Math.round((influence - 0.55) * 220)}%, var(--text-1))`
+        state[i].target = clamp(1 - d / 400, 0, 1);
+        state[i].v = lerp(state[i].v, state[i].target, 0.12);
+        const v = state[i].v;
+        if (Math.abs(v - state[i].target) > 0.004) active = true;
+        c.style.transform = `translate3d(0, ${(-18 * v).toFixed(2)}px, 0) scale(${(1 + 0.08 * v).toFixed(3)})`;
+        c.style.color = v > 0.35
+          ? `color-mix(in srgb, var(--accent) ${Math.round((v - 0.35) * 150)}%, var(--text-1))`
           : '';
       });
       raf = active || px > -9000 ? requestAnimationFrame(loop) : null;
@@ -260,8 +263,8 @@
   }
 
   function startHero() {
-    if (!hasGSAP || reduceMotion) return;
-    const tl = gsap.timeline();
+    if (!hasGSAP || reduceMotion) { heroReady = true; return; }
+    const tl = gsap.timeline({ onComplete: () => { heroReady = true; } });
     if (heroChars.length) {
       gsap.set(heroChars, { yPercent: 108, opacity: 0 });
       tl.to(heroChars, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.045, ease: 'expo.out' }, 0);

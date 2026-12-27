@@ -1,57 +1,50 @@
-/* Self-hosted subset of the Google Fonts families used by the site.
-   Generated from fonts.googleapis.com css2 output; latin subset only. */
+/* ============================================================
+   TYPEFACES — self-hosted, variable, latin.
+   Clash Display  · display / headlines      · ITF Free Font License
+   Switzer        · body + UI                · ITF Free Font License
+   Sentient       · editorial italic accent  · ITF Free Font License
+   Geist Mono     · labels, numerals, code   · SIL Open Font License
+   Fontshare licence text: fonts/LICENSE-fontshare-FFL.txt
+   ============================================================ */
 
+/* Display — big, confident grotesk for headlines */
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Clash Display';
+  src: url(../fonts/clash-display-variable.woff2) format('woff2-variations'),
+       url(../fonts/clash-display-variable.woff2) format('woff2');
+  font-weight: 200 700;
   font-style: normal;
+  font-display: swap;
+}
+
+/* Body / UI — neutral Swiss-style grotesk */
+@font-face {
+  font-family: 'Switzer';
+  src: url(../fonts/switzer-variable.woff2) format('woff2-variations'),
+       url(../fonts/switzer-variable.woff2) format('woff2');
   font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url(../fonts/archivo-latin-1.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Inter';
   font-style: normal;
-  font-weight: 300 800;
   font-display: swap;
-  src: url(../fonts/inter-latin-1.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Editorial accent — italic serif, used sparingly */
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Sentient';
+  src: url(../fonts/sentient-variable-italic.woff2) format('woff2-variations'),
+       url(../fonts/sentient-variable-italic.woff2) format('woff2');
+  font-weight: 200 800;
   font-style: italic;
-  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/instrument-latin-1.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Labels, timestamps, tags */
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Geist Mono';
+  src: url(../fonts/geist-mono-variable.woff2) format('woff2');
+  font-weight: 300 700;
   font-style: normal;
-  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/instrument-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(../fonts/spacemono-latin-1.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(../fonts/spacemono-latin-2.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+                 U+2212, U+2215, U+FEFF, U+FFFD;
 }
