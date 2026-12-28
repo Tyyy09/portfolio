@@ -276,7 +276,7 @@ em {
 
 /* STAMP — uppercase and tracked. Four places on the page, no more:
    the nav mark, the hero role line, the scroll cue, the award badge. */
-.stamp, .nav-id, .hero-scroll-text, .work-badge {
+.stamp, .nav-id, .work-badge {
   font-family: var(--font-label);
   font-weight: 500;
   font-size: var(--t-xs);
@@ -663,31 +663,44 @@ body.ready .hero-canvas { opacity: 1; }
 .hero-blurb { color: var(--text-2); max-width: 44ch; font-size: var(--t-lg); line-height: 1.5; }
 .hero-blurb em { color: var(--text-1); }
 
+/* The cue asks you to go down, so it points down. It was a tracked-caps
+   word beside a horizontal rule whose accent ran left to right, which
+   reads as "next". The word joins the serif voice rather than being the
+   last of the small shouted labels. */
 .hero-scroll {
-  display: inline-flex; align-items: center; gap: var(--s-3);
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--t-sm);
+  letter-spacing: 0.002em;
+  /* --text-3 looked right and measured 3.28:1 at this size, which fails
+     AA for a control. --text-2 is 6.2:1 and still reads as quiet. */
   color: var(--text-2);
   justify-self: end;
+  transition: color var(--dur-med) var(--ease-out);
 }
-@media (max-width: 900px) { .hero-scroll { justify-self: start; } }
+.hero-scroll:hover,
+.hero-scroll:focus-visible { color: var(--text-1); }
+@media (max-width: 900px) {
+  .hero-scroll { justify-self: start; align-items: flex-start; }
+}
 .hero-scroll-line {
-  width: 46px; height: 1px;
+  width: 1px; height: 40px;
   background: var(--border-strong);
   position: relative; overflow: hidden;
 }
 .hero-scroll-line::after {
   content: ''; position: absolute; inset: 0;
   background: var(--accent);
-  transform: translateX(-100%);
+  transform: translateY(-100%);
   animation: scrollLine 2.4s var(--ease-soft) infinite;
 }
 @keyframes scrollLine {
-  0% { transform: translateX(-100%); }
-  55%, 100% { transform: translateX(100%); }
+  0% { transform: translateY(-100%); }
+  55%, 100% { transform: translateY(100%); }
 }
 .hero-scroll:hover { color: var(--text-1); }
 
