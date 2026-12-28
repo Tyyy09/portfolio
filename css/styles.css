@@ -211,6 +211,18 @@ em {
 /* Word / char split primitives (filled in by script.js) */
 .split-line { display: block; overflow: hidden; }
 .split-word { display: inline-block; will-change: transform; }
+/* The rotator is four words stacked in a 1.45em window: sighted readers
+   see one, a screen reader would run all four together. It is hidden
+   from the tree and this carries the same information as a sentence. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .split-char { display: inline-block; will-change: transform; }
 /* Holds one word's chars together so a line can only break at a space. */
 .split-cw { display: inline-block; white-space: nowrap; }
@@ -264,7 +276,7 @@ em {
 
 /* STAMP — uppercase and tracked. Four places on the page, no more:
    the nav mark, the hero role line, the scroll cue, the award badge. */
-.stamp, .nav-id, .hero-role-static, .hero-role-rotate span, .hero-scroll-text, .work-badge {
+.stamp, .nav-id, .hero-scroll-text, .work-badge {
   font-family: var(--font-label);
   font-weight: 500;
   font-size: var(--t-xs);
@@ -622,31 +634,47 @@ body.ready .hero-canvas { opacity: 1; }
   .hero-bottom { grid-template-columns: 1fr; gap: var(--s-6); }
 }
 
-.hero-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4em; }
-.hero-role-static {
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--t-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+/* The signature. The name was tiny tracked caps competing with three
+   other tiny tracked caps; it is in the display face now, large enough
+   to own its corner and far enough under the headline not to argue
+   with it. */
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.30rem, 0.95rem + 1.15vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  word-spacing: var(--track-display);
+  line-height: 1;
+  color: var(--text-1);
+}
+/* The role used to shout SOFTWARE DEVELOPER — BACKEND in tracked caps.
+   It is a sentence that finishes itself now, the changing half in the
+   serif italic. */
+.hero-role-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3em;
+  margin-top: 0.55em;
+  font-size: var(--t-base);
   color: var(--text-2);
 }
 .hero-role-rotate {
   position: relative;
-  height: 1.5em;
+  display: block;
+  height: 1.45em;
   overflow: hidden;
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--t-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  min-width: 7.5ch;
   color: var(--accent);
-  min-width: 9ch;
 }
 .hero-role-rotate span {
   display: block;
-  height: 1.5em;
-  line-height: 1.5em;
+  height: 1.45em;
+  line-height: 1.45em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05em;
+  letter-spacing: 0.002em;
 }
 .hero-blurb { color: var(--text-2); max-width: 44ch; font-size: var(--t-lg); line-height: 1.5; }
 .hero-blurb em { color: var(--text-1); }
