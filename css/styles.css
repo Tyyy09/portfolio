@@ -604,19 +604,17 @@ body.ready .hero-canvas { opacity: 1; }
   gap: clamp(28px, 5vh, 60px);
 }
 
-/* Two lines of a sentence, not two words of a name: nowrap and the
-   full hero size were fitted to "ICHTY TE" and do not survive a claim.
-   Sentence case, because an italic serif cannot speak in all caps. */
 .hero-title {
   word-spacing: var(--track-display);
   font-family: var(--font-display);
-  font-size: clamp(2.60rem, 0.70rem + 8.0vw, 8.60rem);
+  font-size: var(--t-hero);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.018em;
+  line-height: 0.82;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
   margin-left: -0.012em;
 }
-.hero-title em { font-size: 1em; letter-spacing: -0.004em; font-weight: 400; }
 /* Chars are wrapped by script.js; each reacts to pointer proximity */
 .hero-title .split-char {
   transition: color 420ms var(--ease-out);
@@ -634,19 +632,6 @@ body.ready .hero-canvas { opacity: 1; }
   .hero-bottom { grid-template-columns: 1fr; gap: var(--s-6); }
 }
 
-/* The signature. The name was tiny tracked caps competing with three
-   other tiny tracked caps; it is in the display face now, large enough
-   to own its corner and far enough under the headline not to argue
-   with it. */
-.hero-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.30rem, 0.95rem + 1.15vw, 2.05rem);
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  word-spacing: var(--track-display);
-  line-height: 1;
-  color: var(--text-1);
-}
 /* The role used to shout SOFTWARE DEVELOPER — BACKEND in tracked caps.
    It is a sentence that finishes itself now, the changing half in the
    serif italic. */
@@ -655,7 +640,6 @@ body.ready .hero-canvas { opacity: 1; }
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3em;
-  margin-top: 0.55em;
   font-size: var(--t-base);
   color: var(--text-2);
 }
